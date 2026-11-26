@@ -16,15 +16,21 @@ install_fcitx5() {
     echo "fcitx5, Chinese input, and Rime are already installed"
   fi
 
-  if [ "$pkg_manager" = "pacman" ] && command -v paru >/dev/null 2>&1; then
-    if ! pacman -Q rime-frost-git >/dev/null 2>&1; then
-      echo "Installing rime-frost-git (白霜拼音) from AUR..."
-      paru -S --needed --noconfirm rime-frost-git ||
-        echo "Warning: Could not install rime-frost-git from AUR." >&2
-    else
-      echo "rime-frost-git is already installed"
-    fi
+  if [ "$os" != "linux" ]; then
+    return 0
   fi
+
+  local rime_dir="${XDG_DATA_HOME:-$HOME/.local/share}/fcitx5/rime"
+  if [ -f "$rime_dir/rime_frost.schema.yaml" ]; then
+    echo "rime-frost is already installed"
+    return 0
+  fi
+
+  echo "Installing rime-frost schemas (白霜拼音)..."
+  mkdir -p "$rime_dir" ||
+    return 0
+  download_extract "https://github.com/gaboolic/rime-frost/releases/latest/download/rime-frost-schemas.zip" "$rime_dir" ||
+    echo "Warning: Could not install rime-frost. Redeploy fcitx5 after installing it manually into $rime_dir." >&2
 
   return 0
 }

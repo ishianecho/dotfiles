@@ -19,6 +19,22 @@ for key in i a I A s S c C R; do
 done
 unset key fn
 
+bind -m vi-insert '"\C-a": beginning-of-line'
+bind -m vi-insert '"\C-b": backward-char'
+bind -m vi-insert '"\C-e": end-of-line'
+bind -m vi-insert '"\C-f": forward-char'
+bind -m vi-insert '"\C-k": kill-line'
+bind -m vi-insert '"\C-g": abort'
+bind -m vi-insert '"\C-l": clear-screen'
+bind -m vi-insert '"\C-p": previous-history'
+bind -m vi-insert '"\C-n": next-history'
+bind -m vi-insert '"\eb": backward-word'
+bind -m vi-insert '"\ef": forward-word'
+bind -m vi-insert '"\ed": kill-word'
+bind -m vi-insert '"\e\C-h": backward-kill-word'
+bind -m vi-insert '"\e\C-?": backward-kill-word'
+bind -m vi-insert '"\e.": yank-last-arg'
+
 case ";${PROMPT_COMMAND[*]:-};" in
 *";_vi_cursor_prompt;"*) ;;
 *)

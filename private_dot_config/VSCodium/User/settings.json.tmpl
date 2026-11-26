@@ -1,0 +1,70 @@
+// workbench chrome
+{
+  "workbench.activityBar.location": "hidden",
+  "workbench.startupEditor": "none",
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.openEditors.visible": 0,
+  "workbench.editor.highlightModifiedTabs": true,
+  "window.commandCenter": false,
+  "breadcrumbs.enabled": false,
+
+  // editor
+  "editor.lineNumbers": "relative",
+  "editor.cursorSurroundingLines": 10,
+  "editor.smoothScrolling": true,
+  "editor.minimap.enabled": false,
+  "editor.stickyScroll.enabled": false,
+  "editor.renderWhitespace": "none",
+  "editor.wordWrap": "on",
+  "editor.wrappingIndent": "same",
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.formatOnSave": true,
+  "editor.accessibilitySupport": "off",
+  "editor.inlineSuggest.enabled": false,
+
+  // terminal
+  "terminal.integrated.defaultLocation": "editor",
+  "terminal.integrated.enablePersistentSessions": true,
+  "terminal.integrated.cursorStyle": "bar",
+  "terminal.integrated.scrollback": 10000,
+
+  // explorer / search
+  "explorer.compactFolders": false,
+  "explorer.autoReveal": true,
+  "search.followSymlinks": false,
+
+  // theme
+  "window.autoDetectColorScheme": true,
+  "workbench.preferredDarkTheme": "Everforest Dark",
+  "workbench.preferredLightTheme": "Everforest Light",
+
+  // vscode-neovim
+  "vscode-neovim.neovimExecutablePaths.{{ .chezmoi.os }}": "{{ if eq .chezmoi.os "darwin" }}{{ if eq .chezmoi.arch "arm64" }}/opt/homebrew{{ else }}/usr/local{{ end }}/bin/nvim{{ else }}nvim{{ end }}",
+  "vscode-neovim.neovimInitVimPaths.{{ .chezmoi.os }}": "{{ .chezmoi.homeDir }}/.config/nvim/vscode.lua",
+  "vscode-neovim.revealCursorScroll": true,
+  "vscode-neovim.ctrlKeysForNormalMode": [
+    "a", "b", "c", "d", "f", "g", "i", "m",
+    "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z",
+    "/", "]", "right", "left", "up", "down", "backspace", "delete"
+  ],
+  "vscode-neovim.compositeKeys": {
+    "jj": { "command": "vscode-neovim.escape" }
+  },
+  "vscode-neovim.afterInitConfig": [
+    "set cmdheight=10"
+  ],
+
+  // git
+  "gitlens.codeLens.enabled": false,
+  "scm.diffDecorationsGutterMode": "line",
+
+  // ruff
+  "ruff.path": "{{ .chezmoi.homeDir }}/.local/share/mise/shims/ruff",
+
+  // claude code
+  "claudeCode.environmentVariables": [
+    { "name": "CLAUDE_CONFIG_DIR", "value": "{{ .chezmoi.homeDir }}/.config/claude" }
+  ]
+}

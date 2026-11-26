@@ -1,0 +1,5 @@
+{{ if eq .chezmoi.os "linux" -}}
+CLAUDE_CONFIG_DIR={{ .chezmoi.homeDir }}/.config/claude
+CODEX_HOME={{ .chezmoi.homeDir }}/.config/codex
+GH_CONFIG_DIR={{ .chezmoi.homeDir }}/.config/gh
+{{- end }}

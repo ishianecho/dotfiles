@@ -1,0 +1,34 @@
+// window resize
+[
+  { "key": "alt+h", "command": "vscode-neovim.send", "args": "<A-h>", "when": "editorTextFocus && neovim.mode != insert" },
+  { "key": "alt+j", "command": "vscode-neovim.send", "args": "<A-j>", "when": "editorTextFocus && neovim.mode != insert" },
+  { "key": "alt+k", "command": "vscode-neovim.send", "args": "<A-k>", "when": "editorTextFocus && neovim.mode != insert" },
+  { "key": "alt+l", "command": "vscode-neovim.send", "args": "<A-l>", "when": "editorTextFocus && neovim.mode != insert" },
+
+  // window swap / maximize
+  { "key": "ctrl+shift+h", "command": "vscode-neovim.send", "args": "<C-S-h>", "when": "editorTextFocus && neovim.mode == normal" },
+  { "key": "ctrl+shift+j", "command": "vscode-neovim.send", "args": "<C-S-j>", "when": "editorTextFocus && neovim.mode == normal" },
+  { "key": "ctrl+shift+k", "command": "vscode-neovim.send", "args": "<C-S-k>", "when": "editorTextFocus && neovim.mode == normal" },
+  { "key": "ctrl+shift+l", "command": "vscode-neovim.send", "args": "<C-S-l>", "when": "editorTextFocus && neovim.mode == normal" },
+  { "key": "ctrl+shift+z", "command": "vscode-neovim.send", "args": "<C-S-z>", "when": "editorTextFocus && neovim.mode == normal" },
+
+  // explorer toggle
+  { "key": "ctrl+e", "command": "workbench.action.toggleSidebarVisibility", "when": "sideBarVisible && activeViewlet == 'workbench.view.explorer'" },
+  { "key": "ctrl+e", "command": "workbench.view.explorer", "when": "!sideBarVisible || activeViewlet != 'workbench.view.explorer'" },
+
+  // terminal
+  { "key": "ctrl+t", "command": "workbench.action.terminal.toggleTerminal", "when": "terminalFocus" },
+  { "key": "ctrl+t", "command": "workbench.action.terminal.toggleTerminal", "when": "!editorTextFocus && !inputFocus && !terminalFocus" },
+  { "key": "ctrl+q", "command": "workbench.action.openPreviousEditor", "when": "terminalFocus" },
+
+  // window focus
+  { "key": "ctrl+h", "command": "workbench.action.focusLeftGroup", "when": "editorTextFocus && neovim.init && neovim.mode != insert && multipleEditorGroups" },
+  { "key": "ctrl+h", "command": "workbench.action.focusSideBar", "when": "editorTextFocus && neovim.init && neovim.mode != insert && !multipleEditorGroups" },
+  { "key": "ctrl+j", "command": "workbench.action.focusBelowGroup", "when": "editorTextFocus && neovim.init && neovim.mode != insert && multipleEditorGroups" },
+  { "key": "ctrl+j", "command": "workbench.action.terminal.focus", "when": "editorTextFocus && neovim.init && neovim.mode != insert && !multipleEditorGroups" },
+  { "key": "ctrl+k", "command": "workbench.action.focusAboveGroup", "when": "editorTextFocus && neovim.init && neovim.mode != insert && multipleEditorGroups" },
+  { "key": "ctrl+l", "command": "workbench.action.focusRightGroup", "when": "editorTextFocus && neovim.init && neovim.mode != insert && multipleEditorGroups" },
+  { "key": "ctrl+j", "command": "workbench.action.terminal.focus", "when": "sideBarFocus" },
+  { "key": "ctrl+k", "command": "workbench.action.openPreviousEditor", "when": "terminalFocus" },
+  { "key": "ctrl+l", "command": "workbench.action.focusActiveEditorGroup", "when": "sideBarFocus" }
+]

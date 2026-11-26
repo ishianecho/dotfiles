@@ -140,12 +140,6 @@ install_via_pacman() {
     fi
   fi
 
-  if command -v paru >/dev/null 2>&1; then
-    echo "Installing via paru: ${packages[*]}"
-    pkg_lock paru -S "${sync_flags[@]}" --needed --noconfirm "${packages[@]}"
-    return $?
-  fi
-
   return 1
 }
 
@@ -187,6 +181,14 @@ install_via_brew() {
 
   echo "Installing via brew: ${packages[*]}"
   pkg_lock brew install "${packages[@]}"
+}
+
+install_via_flatpak() {
+  command -v flatpak >/dev/null 2>&1 || return 1
+
+  echo "Installing via flatpak: $*"
+  flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo &&
+    pkg_lock flatpak install --user -y flathub "$@"
 }
 
 dnf_package_name() {
@@ -266,7 +268,7 @@ android_replaced_pkg() {
 
 android_skipped_pkg() {
   case "$1" in
-  31-mise | 52-serena | 64-clipboard | 74-xray | 79-mutagen | 81-kitty | 90-fcitx5 | 91-breeze-cursor | c0-linuxqq | c1-wechat | c2-discord | c3-feishu | c4-rustdesk | d0-extension-manager | e0-gaming | e1-songloft) return 0 ;;
+  31-mise | 43-emacs | 52-serena | 64-clipboard | 74-xray | 79-mutagen | 81-kitty | 90-fcitx5 | 91-breeze-cursor | c0-linuxqq | c1-wechat | c2-discord | c3-feishu | c4-rustdesk | d0-extension-manager | e0-gaming | e1-songloft) return 0 ;;
   *) return 1 ;;
   esac
 }

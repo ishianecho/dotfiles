@@ -7,6 +7,21 @@ _zsh_keybinds() {
     bindkey -M "$keymap" '^O' clear-screen
   done
 
+  bindkey -M viins '^B' backward-char
+  bindkey -M viins '^F' forward-char
+  bindkey -M viins '^K' kill-line
+  bindkey -M viins '^U' kill-whole-line
+  bindkey -M viins '^D' delete-char-or-list
+  bindkey -M viins '^G' send-break
+  bindkey -M viins '^_' undo
+  bindkey -M viins '^[b' backward-word
+  bindkey -M viins '^[f' forward-word
+  bindkey -M viins '^[d' kill-word
+  bindkey -M viins '^[^?' backward-kill-word
+  bindkey -M viins '^[^H' backward-kill-word
+  bindkey -M viins '^[_' insert-last-word
+  bindkey -M viins '^[.' insert-last-word
+
   typeset -gA key
   key[Home]="${terminfo[khome]}"
   key[End]="${terminfo[kend]}"

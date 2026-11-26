@@ -28,12 +28,17 @@ AppData/
 {{- if ne .chezmoi.os "linux" }}
 .config/fcitx5
 .config/environment.d
+.config/systemd
 .local/share/applications
 .local/share/fcitx5
 .local/share/gnome-shell
 .local/share/icons
 .chezmoiscripts/posix/run_before_11-gnome-extensions-install.sh
 .chezmoiscripts/posix/run_onchange_after_11-gnome-extensions.sh.tmpl
+{{- end }}
+
+{{- if ne .chezmoi.os "darwin" }}
+Library
 {{- end }}
 
 {{- if ne .chezmoi.os "android" }}
