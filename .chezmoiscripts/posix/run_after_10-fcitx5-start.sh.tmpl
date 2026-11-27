@@ -9,6 +9,38 @@
 {{-   end -}}
 {{- end }}
 {{ if eq .chezmoi.os "linux" -}}
+config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/fcitx5"
+data_dir="${XDG_DATA_HOME:-$HOME/.local/share}/fcitx5/rime"
+im="pinyin"
+if [ -f "$data_dir/rime_frost_double_pinyin.schema.yaml" ]; then
+  im="rime"
+fi
+mkdir -p "$config_dir"
+cat >"$config_dir/profile" <<EOF
+[Groups/0]
+# Group Name
+Name=Default
+# Layout
+Default Layout=us
+# Default Input Method
+DefaultIM=$im
+
+[Groups/0/Items/0]
+# Name
+Name=keyboard-us
+# Layout
+# Layout=
+
+[Groups/0/Items/1]
+# Name
+Name=$im
+# Layout
+# Layout=
+
+[GroupOrder]
+0=Default
+EOF
+
 restart_marker="${XDG_RUNTIME_DIR:-/tmp}/dots-fcitx5-restart"
 if [ -f "$restart_marker" ]; then
   rm -f "$restart_marker"

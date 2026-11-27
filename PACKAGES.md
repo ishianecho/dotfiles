@@ -22,6 +22,7 @@
 | `70-79` | Operations tools |
 | `80-89` | Terminal applications |
 | `90-99` | Input support |
+| `c0-c9` | Communication apps |
 | `e0-e9` | Entertainment |
 | `d0-d9` | Desktop (GNOME) enhancement |
 
@@ -56,10 +57,11 @@ $env:SCOOP_DIR = "D:\Scoop"
 | `runtimes` | `uv`, `mise`, `pnpm` (with `npm` fallback), `luajit`, `rust` |
 | `editor` | `nvim`, `tree-sitter`, `emacs`, `vscodium` (native package with flatpak fallback; installs the VS Code extension set for nvim parity) |
 | `tools` / `dev` | `7-Zip`, `fzf`, `PSFzf`, `posh-git`, `fd`, `ripgrep`, `gh`, `sqlite3`, `zoxide`, `jq`, `yq`, POSIX `direnv`; POSIX clipboard providers `wl-clipboard` (Linux) and `xclip` (WSL); Windows `tree` and `less` through MSYS2; the [ishianecho/bin](https://github.com/ishianecho/bin) personal tools (`ghf`, `updnvim`, `notify`, `port`; Windows `updnvim.ps1`) into `~/.local/bin` |
-| `operations` | `kubectl`, `netcat`, `openssh` (POSIX; Windows uses system OpenSSH), `cf` (Cloudflare CLI via pnpm), POSIX `sing-box` (package manager, GitHub release fallback); Arch-based Linux additionally installs `xray-bin`; the [ishianecho/bin](https://github.com/ishianecho/bin) personal proxy tools (`proxy`, `xrayctl`, `sbctl` on POSIX Linux; Windows `proxy` and `xrayctl`) into `~/.local/bin`; Windows additionally installs `xray` and `nssm` (Xray service wrapper) |
+| `operations` | `kubectl`, `netcat`, `openssh` (POSIX; Windows uses system OpenSSH), `cf` (Cloudflare CLI via pnpm), POSIX `sing-box` and `xray` (package manager where available, GitHub release fallback); the [ishianecho/bin](https://github.com/ishianecho/bin) personal proxy tools (`proxy`, `xrayctl`, `sbctl` on POSIX Linux; Windows `proxy` and `xrayctl`) into `~/.local/bin`; Windows additionally installs `xray` and `nssm` (Xray service wrapper) |
 | `ai` | `cc-switch`, `codex`, `claude`, `serena`, `github-mcp-server`, `codegraph`; Windows additionally installs the MSYS2 bundle |
 | `terminal` | POSIX `tmux`, `kitty`; Windows MSYS2 `tmux` and Windows Terminal |
 | `input` | Linux `fcitx5` with Chinese addons and Rime (`librime`), plus 白霜拼音 (rime-frost) schemas into `~/.local/share/fcitx5/rime` from the upstream release; `breeze-cursor-theme` set as the default cursor (Linux) |
+| `communication` | Linux QQ, WeChat, Feishu, Discord, RustDesk |
 | `entertainment` | `songloft-player` (Flutter music client; Linux AppImage from upstream releases, Windows via the official Scoop bucket); Linux host libraries for Lutris, umu, and Proton: 32-bit and 64-bit Vulkan loaders, 32-bit ALSA/PulseAudio/OpenAL/Mesa, `gamemode`, `libayatana-appindicator` (also used by MaaEnd) |
 | `desktop` | Linux GNOME extensions tooling: `extension-manager`; GNOME Shell extensions Just Perfection, Kimpanel, and AppIndicator (StatusNotifier tray icons) are installed user-level by a script from extensions.gnome.org; only kimpanel's `stylesheet.css` is repo-managed |
 

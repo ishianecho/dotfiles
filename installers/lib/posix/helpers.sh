@@ -23,13 +23,17 @@ library_pattern() {
 }
 
 check_installed() {
-  local item="$1" brew_package
+  local item="$1" brew_package flatpak_id
 
   if [ "${DOTS_REINSTALL:-0}" = "1" ]; then
     return 1
   fi
 
   command -v "$item" >/dev/null 2>&1 && return 0
+
+  if flatpak_id="$(flatpak_app_id "$item")" && [ -n "$flatpak_id" ]; then
+    flatpak info "$flatpak_id" >/dev/null 2>&1 && return 0
+  fi
 
   case "$pkg_manager" in
   pacman)
@@ -191,6 +195,15 @@ install_via_flatpak() {
     pkg_lock flatpak install --user -y flathub "$@"
 }
 
+flatpak_app_id() {
+  case "$1" in
+  linuxqq) echo "com.qq.QQ" ;;
+  wechat) echo "com.tencent.WeChat" ;;
+  feishu) echo "cn.feishu.Feishu" ;;
+  *) return 1 ;;
+  esac
+}
+
 dnf_package_name() {
   case "$1" in
   build-essential) echo "@development-tools" ;;
@@ -314,25 +327,22 @@ android_redirect_installer() {
 
 try_package_manager() {
   if [ "$pkg_manager" = "termux" ]; then
-    install_via_termux "$@"
-    return $?
+    install_via_termux "$@" && return 0
+  elif [ "$pkg_manager" = "apt" ] && [ "$has_sudo" = "true" ]; then
+    install_via_apt "$@" && return 0
+  elif [ "$pkg_manager" = "dnf" ] && [ "$has_sudo" = "true" ]; then
+    install_via_dnf "$@" && return 0
+  elif [ "$pkg_manager" = "pacman" ]; then
+    install_via_pacman "$@" && return 0
+  elif [ "$pkg_manager" = "brew" ]; then
+    install_via_brew "$@" && return 0
   fi
-  if [ "$pkg_manager" = "apt" ] && [ "$has_sudo" = "true" ]; then
-    install_via_apt "$@"
-    return $?
-  fi
-  if [ "$pkg_manager" = "dnf" ] && [ "$has_sudo" = "true" ]; then
-    install_via_dnf "$@"
-    return $?
-  fi
-  if [ "$pkg_manager" = "pacman" ]; then
-    install_via_pacman "$@"
-    return $?
-  fi
-  if [ "$pkg_manager" = "brew" ]; then
-    install_via_brew "$@"
-    return $?
-  fi
+  local package flatpak_id
+  for package in "$@"; do
+    if flatpak_id="$(flatpak_app_id "$package")" && [ -n "$flatpak_id" ]; then
+      install_via_flatpak "$flatpak_id" && return 0
+    fi
+  done
   return 1
 }
 

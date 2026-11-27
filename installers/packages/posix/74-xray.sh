@@ -20,11 +20,7 @@ install_xray() {
     return 0
   fi
 
-  if [ "$pkg_manager" = "pacman" ] && is_arch_family; then
-    if try_package_manager xray-bin; then
-      return 0
-    fi
-  elif [ "$pkg_manager" = "apt" ] || [ "$pkg_manager" = "dnf" ]; then
+  if [ "$pkg_manager" = "apt" ] || [ "$pkg_manager" = "dnf" ]; then
     if try_package_manager xray; then
       return 0
     fi
